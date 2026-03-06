@@ -1,4 +1,5 @@
 from graph import Graph
+import graph
 from vertex import Vertex
 
 
@@ -41,17 +42,19 @@ def build_graph():
         graph.add_vertex(v)
 
     # Connect hub locations
-    graph.add_edge("Mission", "Valencia St")
-    graph.add_edge("Mission", "Dolores Park")
-    graph.add_edge("Embarcadero", "Fisherman's Wharf")
-    graph.add_edge("Embarcadero", "Chase Center")
+    graph.add_edge("Mission", "Valencia St", 0.3)
+    graph.add_edge("Mission", "Dolores Park", 0.4)
+    graph.add_edge("Valencia St", "Dolores Park", 0.2)
+
+    graph.add_edge("Embarcadero", "Fisherman's Wharf", 1.1)
+    graph.add_edge("Embarcadero", "Chase Center", 1.3)
 
     # Connect opportunity nodes
-    graph.add_edge("Valencia St", "Valencia Coffee Corridor Bins")
-    graph.add_edge("Valencia St", "Mission Street Food Truck Bins")
-    graph.add_edge("Dolores Park", "Dolores Picnic Area Bins")
-    graph.add_edge("Fisherman's Wharf", "Pier 39 Tourist Bins")
-    graph.add_edge("Embarcadero", "Ferry Building Market Bins")
-    graph.add_edge("Chase Center", "Chase Center Event Bins")
+    graph.add_edge("Valencia St", "Valencia Coffee Corridor Bins", 0.05)
+    graph.add_edge("Valencia St", "Mission Street Food Truck Bins", 0.07)
+    graph.add_edge("Dolores Park", "Dolores Picnic Area Bins", 0.05)
+    graph.add_edge("Fisherman's Wharf", "Pier 39 Tourist Bins", 0.03)
+    graph.add_edge("Embarcadero", "Ferry Building Market Bins", 0.04)
+    graph.add_edge("Chase Center", "Chase Center Event Bins", 0.02)
 
     return graph

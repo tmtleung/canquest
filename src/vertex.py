@@ -4,7 +4,7 @@ class Vertex:
         self.node_type = node_type
         self.edges = {}
 
-    def add_edge(self, vertex, weight=1):
+    def add_edge(self, vertex, weight=1.0):
         self.edges[vertex] = weight
 
     def __str__(self):
