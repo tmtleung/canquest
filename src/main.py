@@ -1,14 +1,18 @@
 from data import build_graph
-from algorithms import bfs_find_opportunities
+from algorithms import (
+    bfs_find_opportunities,
+    dijkstra_shortest_path,
+    reconstruct_path,
+)
 
 
 def main():
     graph = build_graph()
 
-    print("\n Welcome to CanQuest!")
+    print("\nWelcome to CanQuest!")
     print("Urban aluminum opportunity explorer\n")
 
-    print("Available starting locations:")
+    print("Available starting locations:\n")
 
     hubs = []
 
@@ -21,14 +25,26 @@ def main():
 
     choice = int(input("\nChoose a starting location (number): "))
 
-    start_location = hubs[choice - 1].value
+    start_vertex = hubs[choice - 1]
+    start_location = start_vertex.value
 
     results = bfs_find_opportunities(graph, start_location)
 
-    print("\nScanning nearby aluminum zones...\n")
+    distances, previous = dijkstra_shortest_path(graph, start_location)
+
+    results = sorted(results, key=lambda r: distances[r])
+
+    print("\nScanning nearby recycling bins...\n")
 
     for r in results:
-        print(f"• {r.value}")
+        distance = distances[r]
+
+        path = reconstruct_path(previous, start_vertex, r)
+
+        route = " → ".join([v.value for v in path])
+
+        print(f"• {r.value} — {distance:.2f} miles away")
+        print(f"  Route: {route}\n")
 
 
 if __name__ == "__main__":
