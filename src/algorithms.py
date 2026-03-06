@@ -1,5 +1,6 @@
 from collections import deque
 import heapq
+import math
 
 
 def bfs_find_opportunities(graph, start_value):
@@ -74,3 +75,51 @@ def reconstruct_path(previous, start_vertex, target_vertex):
 
     path.reverse()
     return path
+
+
+def heuristic(a, b):
+    """Euclidean distance heuristic for A*"""
+    return math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2)
+
+
+def a_star_search(graph, start_value, goal_value):
+    if start_value not in graph.vertices or goal_value not in graph.vertices:
+        return {}, {}
+
+    start_vertex = graph.vertices[start_value]
+    goal_vertex = graph.vertices[goal_value]
+
+    open_set = [(0, start_value)]
+
+    came_from = {}
+
+    g_score = {name: float("inf") for name in graph.vertices}
+    g_score[start_value] = 0
+
+    f_score = {name: float("inf") for name in graph.vertices}
+    f_score[start_value] = heuristic(start_vertex, goal_vertex)
+
+    while open_set:
+
+        current_f, current_name = heapq.heappop(open_set)
+
+        if current_name == goal_value:
+            return came_from, g_score
+
+        current_vertex = graph.vertices[current_name]
+
+        for neighbor, weight in current_vertex.edges.items():
+
+            neighbor_name = neighbor.value
+            tentative_g = g_score[current_name] + weight
+
+            if tentative_g < g_score[neighbor_name]:
+
+                came_from[neighbor_name] = current_name
+                g_score[neighbor_name] = tentative_g
+
+                f_score[neighbor_name] = tentative_g + heuristic(neighbor, goal_vertex)
+
+                heapq.heappush(open_set, (f_score[neighbor_name], neighbor_name))
+
+    return {}, g_score
