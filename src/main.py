@@ -12,39 +12,52 @@ def main():
     print("\nWelcome to CanQuest!")
     print("Urban aluminum opportunity explorer\n")
 
-    print("Available starting locations:\n")
+    while True:
 
-    hubs = []
+        print("\nAvailable starting locations:\n")
 
-    for vertex in graph.vertices.values():
-        if vertex.node_type == "hub":
-            hubs.append(vertex)
+        hubs = []
 
-    for i, hub in enumerate(hubs, 1):
-        print(f"{i}. {hub.value}")
+        for vertex in graph.vertices.values():
+            if vertex.node_type == "hub":
+                hubs.append(vertex)
 
-    choice = int(input("\nChoose a starting location (number): "))
+        for i, hub in enumerate(hubs, 1):
+            print(f"{i}. {hub.value}")
 
-    start_vertex = hubs[choice - 1]
-    start_location = start_vertex.value
+        print("0. Exit")
 
-    results = bfs_find_opportunities(graph, start_location)
+        try:
+            choice = int(input("\nChoose a starting location (number): "))
 
-    distances, previous = dijkstra_shortest_path(graph, start_location)
+            if choice == 0:
+                print("\nThanks for using CanQuest. Stay resourceful!\n")
+                break
 
-    results = sorted(results, key=lambda r: distances[r])
+            start_vertex = hubs[choice - 1]
+            start_location = start_vertex.value
 
-    print("\nScanning nearby recycling bins...\n")
+        except (ValueError, IndexError):
+            print("\nInvalid selection. Please try again.\n")
+            continue
 
-    for r in results:
-        distance = distances[r]
+        results = bfs_find_opportunities(graph, start_location)
 
-        path = reconstruct_path(previous, start_vertex, r)
+        distances, previous = dijkstra_shortest_path(graph, start_location)
 
-        route = " → ".join([v.value for v in path])
+        results = sorted(results, key=lambda r: distances[r])
 
-        print(f"• {r.value} — {distance:.2f} miles away")
-        print(f"  Route: {route}\n")
+        print("\nScanning nearby recycling bins...\n")
+
+        for r in results:
+            distance = distances[r]
+
+            path = reconstruct_path(previous, start_vertex, r)
+
+            route = " → ".join([v.value for v in path])
+
+            print(f"• {r.value} — {distance:.2f} miles away")
+            print(f"  Route: {route}\n")
 
 
 if __name__ == "__main__":
