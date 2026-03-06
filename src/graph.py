@@ -5,6 +5,7 @@ class Graph:
     def add_vertex(self, vertex):
         self.vertices[vertex.value] = vertex
 
+    # undirected graph
     def add_edge(self, value1, value2, weight=1):
         if value1 in self.vertices and value2 in self.vertices:
             v1 = self.vertices[value1]
